@@ -105,11 +105,11 @@ def diagram():
 
 # ---------------------------------------------------------------- content
 col1 = [
-    box("Goal", f"""<p style="margin: 0; font-size: 31px; line-height: 1.25; font-weight: 700">Cut AI costs without wrong answers.</p>
+    box("Goal", f"""<p style="margin: 0; font-size: 31px; line-height: 1.25; font-weight: 700">Cut AI costs without adding errors.</p>
 {bullets([
-    "<b>Cache:</b> reuse answers to similar questions",
+    "<b>Cache:</b> reuses answers for near-matches",
     "<b>Router:</b> easy → cheap, hard → GPT-4",
-    "<b>Risk:</b> one question gets another's answer",
+    "<b>Risk:</b> a question gets another's answer",
 ])}"""),
     box("What we built", f"""{diagram()}
 <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px">
@@ -133,32 +133,32 @@ col1 = [
 wrong_chart = bar_rows([
     ("ARC", 0, "0", WRONG, None, None, False),
     ("MMLU", 41.2, "41", WRONG, 36.4, 46.6, False),
-    ("MMLU + check", 4.9, "4.9", FIX, 3.3, 6.6, True),
+    ("MMLU + fix", 4.9, "4.9", FIX, 3.3, 6.6, True),
     ("HellaSwag", 32.6, "33", WRONG, 27.5, 38.1, False),
-    ("HellaSwag + check", 21.3, "21", WRONG, 17.0, 25.6, False),
+    ("HellaSwag + fix", 21.3, "21", WRONG, 17.0, 25.6, False),
 ], 50, bar_h=36, gap=12)
 
 cost_chart = bar_rows([
     ("GPT-4 only", 1.45, "$1.45", DEAR, None, None, False),
     ("Router", 0.70, "$0.70", CHEAP, None, None, False),
     ("Router + cache", 0.33, "$0.33", FIX, None, None, False),
-    ("… + check", 0.35, "$0.35", FIX, None, None, False),
+    ("… + fix", 0.35, "$0.35", FIX, None, None, False),
 ], 1.5, track=False, bar_h=36, gap=12)
 
 G = '<div style="display: flex; flex-direction: column; gap: 10px">'
 col2 = [
     box("Results: wrong answers and cost", f"""{G}
 <h3 style="margin: 0; font-size: 30px; line-height: 1.2; font-weight: 700">Wrong answers the cache caused</h3>
-{caption("Per 1,000 answers, setting 0.90, 95% range")}
+{caption("Per 1,000 answers, match setting 0.90 (of 1)")}
 {wrong_chart}
-{bullets(["Cause: shared lead-ins matched, not the question"])}
+{bullets(["Cause: same long intro, different question"])}
 </div>
 <div style="background: #E1F2EC; border-left: 8px solid {FIX}; padding: 18px 22px; display: flex; flex-direction: column; gap: 8px">
 <h3 style="margin: 0; font-size: 30px; line-height: 1.2; font-weight: 700; color: {FIX_DARK}">The fix: compare only what differs</h3>
-{bullets(["Trim shared words, compare the rest"], gap=4)}
+{bullets(["Ignore the intro two questions share"], gap=4)}
 <div style="display: flex; align-items: baseline; gap: 18px; margin: 4px 0">
-<span style="font-size: 68px; line-height: 1; font-weight: 800; color: {FIX_DARK}; white-space: nowrap; flex: none">567 → 67</span>
-<span style="font-size: {BODY}px; line-height: 1.2">MMLU wrong answers<br><b>−88%</b></span>
+<span style="font-size: 68px; line-height: 1; font-weight: 800; color: {FIX_DARK}; white-space: nowrap; flex: none">41 → 4.9</span>
+<span style="font-size: {BODY}px; line-height: 1.2">MMLU, per<br>1,000: <b>−88%</b></span>
 </div>
 {bullets(["HellaSwag: only −35%"], gap=4)}
 </div>
@@ -172,13 +172,13 @@ col2 = [
 drift_chart = dot_rows([
     ("Real chat traffic", 2.2, 0.3, 4.1, "+2.2"),
     ("MMLU", 1.3, 0.6, 1.9, "+1.3"),
-    ("Easy topics ×3", 0.3, -0.5, 1.1, "+0.3"),
-    ("Hard topics ×3", 1.5, 0.8, 2.2, "+1.5"),
+    ("Repeated easy Qs", 0.3, -0.5, 1.1, "+0.3"),
+    ("Repeated hard Qs", 1.5, 0.8, 2.2, "+1.5"),
 ], -4, 6, (-3, 3), 0, [(-3, "−3"), (0, "0"), (3, "+3"), (6, "+6")])
 
 retune_chart = dot_rows([
-    ("ARC, 970", 55.3, 48.8, 61.9, "55%"),
-    ("MMLU, 13,750", 50.2, 48.6, 52.0, "50%"),
+    ("970 requests", 55.3, 48.8, 61.9, "55%"),
+    ("13,750 requests", 50.2, 48.6, 52.0, "50%"),
 ], 45, 63, (47, 53), 50, [(47, "47"), (50, "50"), (53, "53"), (60, "60%")], colour_last=True)
 
 refs = box("References", f"""<div style="display: flex; flex-direction: column; gap: 4px; font-size: {SMALL - 3}px; line-height: 1.25">
@@ -189,16 +189,16 @@ acks = box("Acknowledgments", f'<p style="margin: 0; font-size: {SMALL - 3}px; l
 refs_row = f'<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 18px">\n{refs}\n{acks}\n</div>'
 
 col3 = [
-    box("Results: routing budget", f"""<h3 style="margin: 0; font-size: 30px; line-height: 1.2; font-weight: 700">The budget barely moved</h3>
-{caption("Cache's effect on GPT-4 share, points")}
+    box("Results: router budget", f"""<h3 style="margin: 0; font-size: 30px; line-height: 1.2; font-weight: 700">The budget barely moved</h3>
+{caption("Cache's effect on share sent to GPT-4, points")}
 {drift_chart}
-<h3 style="margin: 6px 0 0; font-size: 30px; line-height: 1.2; font-weight: 700">Re-tuning needs volume</h3>
-{caption("GPT-4 share after re-tuning, by requests; plan 50%")}
+<h3 style="margin: 6px 0 0; font-size: 30px; line-height: 1.2; font-weight: 700">Router re-tuning needs volume</h3>
+{caption("Share sent to GPT-4 after re-tuning; plan 50%")}
 {retune_chart}""", gap=10),
     box("Conclusions", bullets([
-        "Cache on: <b>half the cost</b>",
-        "Count wrong answers on <b>your</b> data",
-        "Use <b>0.95</b>, + check for shared lead-ins",
+        "Turn the cache on: <b>half the cost</b>",
+        "Count wrong answers on <b>your</b> questions",
+        "Start at <b>0.95</b>; add the fix for long intros",
         "Re-tune only with thousands of requests",
     ]), grow=True, justify="center"),
     refs_row,
@@ -266,7 +266,7 @@ out.write_text(doc)
 # preview copy: no support.js, helmet unwrapped, blobs swapped for local files
 prev = doc.replace('<script src="./support.js"></script>', "")
 prev = prev.replace("<helmet>", "<div hidden>").replace("</helmet>", "</div>")
-prev = prev.replace(QR, "qr-repo.svg").replace(BU, "logos/bu.png").replace(ECE, "logos/bu-ece.png")
+prev = prev.replace(QR, "qr-repo.svg").replace(BU, "logos/bu@4x.png").replace(ECE, "logos/bu-ece.png")
 (Path(__file__).parent / "preview.html").write_text(prev)
 
 text = re.sub(r"<svg.*?</svg>", " ", page, flags=re.S)

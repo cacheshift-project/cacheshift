@@ -32,11 +32,11 @@ a{color:#1F6E5A}
 <section style=" display: flex; flex-direction: column; background: #ffffff; border: 2px solid #BDBDBD; border-radius: 16px; overflow: hidden">
 <h2 style="margin: 0; background: #A40800; color: #ffffff; text-align: center; font-size: 32px; line-height: 1; font-weight: 600; padding: 12px 12px 13px">Goal</h2>
 <div style="flex: 1; padding: 14px 22px 16px; display: flex; flex-direction: column; justify-content: flex-start; gap: 12px">
-<p style="margin: 0; font-size: 31px; line-height: 1.25; font-weight: 700">Cut AI costs without wrong answers.</p>
+<p style="margin: 0; font-size: 31px; line-height: 1.25; font-weight: 700">Cut AI costs without adding errors.</p>
 <ul style="margin: 0; padding-left: 30px; display: flex; flex-direction: column; gap: 8px">
-<li><b>Cache:</b> reuse answers to similar questions</li>
+<li><b>Cache:</b> reuses answers for near-matches</li>
 <li><b>Router:</b> easy → cheap, hard → GPT-4</li>
-<li><b>Risk:</b> one question gets another's answer</li>
+<li><b>Risk:</b> a question gets another's answer</li>
 </ul>
 </div>
 </section>
@@ -86,26 +86,26 @@ a{color:#1F6E5A}
 <div style="flex: 1; padding: 14px 22px 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px">
 <div style="display: flex; flex-direction: column; gap: 10px">
 <h3 style="margin: 0; font-size: 30px; line-height: 1.2; font-weight: 700">Wrong answers the cache caused</h3>
-<p style="margin: 0; color: #46525E; font-size: 23px; line-height: 1.25">Per 1,000 answers, setting 0.90, 95% range</p>
+<p style="margin: 0; color: #46525E; font-size: 23px; line-height: 1.25">Per 1,000 answers, match setting 0.90 (of 1)</p>
 <div style="display: flex; flex-direction: column; gap: 12px">
 <div style="display: grid; grid-template-columns: 252px 214px 88px; align-items: center; gap: 10px"><span>ARC</span><div style="position: relative; height: 36px; background: #E4E9EE;"></div><span style="font-weight: 700">0</span></div>
 <div style="display: grid; grid-template-columns: 252px 214px 88px; align-items: center; gap: 10px"><span>MMLU</span><div style="position: relative; height: 36px; background: #E4E9EE;"><div style="position: absolute; left: 0; top: 0; width: 176px; height: 36px; background: #B8322F"></div><div style="position: absolute; left: 156px; top: 17px; width: 43px; height: 3px; background: #14202B"></div></div><span style="font-weight: 700">41</span></div>
-<div style="display: grid; grid-template-columns: 252px 214px 88px; align-items: center; gap: 10px"><span style="font-weight: 600; color: #13614E">MMLU + check</span><div style="position: relative; height: 36px; background: #E4E9EE;"><div style="position: absolute; left: 0; top: 0; width: 21px; height: 36px; background: #1F8A70"></div><div style="position: absolute; left: 14px; top: 17px; width: 14px; height: 3px; background: #14202B"></div></div><span style="font-weight: 700; color: #13614E">4.9</span></div>
+<div style="display: grid; grid-template-columns: 252px 214px 88px; align-items: center; gap: 10px"><span style="font-weight: 600; color: #13614E">MMLU + fix</span><div style="position: relative; height: 36px; background: #E4E9EE;"><div style="position: absolute; left: 0; top: 0; width: 21px; height: 36px; background: #1F8A70"></div><div style="position: absolute; left: 14px; top: 17px; width: 14px; height: 3px; background: #14202B"></div></div><span style="font-weight: 700; color: #13614E">4.9</span></div>
 <div style="display: grid; grid-template-columns: 252px 214px 88px; align-items: center; gap: 10px"><span>HellaSwag</span><div style="position: relative; height: 36px; background: #E4E9EE;"><div style="position: absolute; left: 0; top: 0; width: 140px; height: 36px; background: #B8322F"></div><div style="position: absolute; left: 118px; top: 17px; width: 45px; height: 3px; background: #14202B"></div></div><span style="font-weight: 700">33</span></div>
-<div style="display: grid; grid-template-columns: 252px 214px 88px; align-items: center; gap: 10px"><span>HellaSwag + check</span><div style="position: relative; height: 36px; background: #E4E9EE;"><div style="position: absolute; left: 0; top: 0; width: 91px; height: 36px; background: #B8322F"></div><div style="position: absolute; left: 73px; top: 17px; width: 37px; height: 3px; background: #14202B"></div></div><span style="font-weight: 700">21</span></div>
+<div style="display: grid; grid-template-columns: 252px 214px 88px; align-items: center; gap: 10px"><span>HellaSwag + fix</span><div style="position: relative; height: 36px; background: #E4E9EE;"><div style="position: absolute; left: 0; top: 0; width: 91px; height: 36px; background: #B8322F"></div><div style="position: absolute; left: 73px; top: 17px; width: 37px; height: 3px; background: #14202B"></div></div><span style="font-weight: 700">21</span></div>
 </div>
 <ul style="margin: 0; padding-left: 30px; display: flex; flex-direction: column; gap: 8px">
-<li>Cause: shared lead-ins matched, not the question</li>
+<li>Cause: same long intro, different question</li>
 </ul>
 </div>
 <div style="background: #E1F2EC; border-left: 8px solid #1F8A70; padding: 18px 22px; display: flex; flex-direction: column; gap: 8px">
 <h3 style="margin: 0; font-size: 30px; line-height: 1.2; font-weight: 700; color: #13614E">The fix: compare only what differs</h3>
 <ul style="margin: 0; padding-left: 30px; display: flex; flex-direction: column; gap: 4px">
-<li>Trim shared words, compare the rest</li>
+<li>Ignore the intro two questions share</li>
 </ul>
 <div style="display: flex; align-items: baseline; gap: 18px; margin: 4px 0">
-<span style="font-size: 68px; line-height: 1; font-weight: 800; color: #13614E; white-space: nowrap; flex: none">567 → 67</span>
-<span style="font-size: 27px; line-height: 1.2">MMLU wrong answers<br><b>−88%</b></span>
+<span style="font-size: 68px; line-height: 1; font-weight: 800; color: #13614E; white-space: nowrap; flex: none">41 → 4.9</span>
+<span style="font-size: 27px; line-height: 1.2">MMLU, per<br>1,000: <b>−88%</b></span>
 </div>
 <ul style="margin: 0; padding-left: 30px; display: flex; flex-direction: column; gap: 4px">
 <li>HellaSwag: only −35%</li>
@@ -118,7 +118,7 @@ a{color:#1F6E5A}
 <div style="display: grid; grid-template-columns: 252px 214px 88px; align-items: center; gap: 10px"><span>GPT-4 only</span><div style="position: relative; height: 36px; "><div style="position: absolute; left: 0; top: 0; width: 207px; height: 36px; background: #A8740F"></div></div><span style="font-weight: 700">$1.45</span></div>
 <div style="display: grid; grid-template-columns: 252px 214px 88px; align-items: center; gap: 10px"><span>Router</span><div style="position: relative; height: 36px; "><div style="position: absolute; left: 0; top: 0; width: 100px; height: 36px; background: #3D6FB6"></div></div><span style="font-weight: 700">$0.70</span></div>
 <div style="display: grid; grid-template-columns: 252px 214px 88px; align-items: center; gap: 10px"><span>Router + cache</span><div style="position: relative; height: 36px; "><div style="position: absolute; left: 0; top: 0; width: 47px; height: 36px; background: #1F8A70"></div></div><span style="font-weight: 700">$0.33</span></div>
-<div style="display: grid; grid-template-columns: 252px 214px 88px; align-items: center; gap: 10px"><span>… + check</span><div style="position: relative; height: 36px; "><div style="position: absolute; left: 0; top: 0; width: 50px; height: 36px; background: #1F8A70"></div></div><span style="font-weight: 700">$0.35</span></div>
+<div style="display: grid; grid-template-columns: 252px 214px 88px; align-items: center; gap: 10px"><span>… + fix</span><div style="position: relative; height: 36px; "><div style="position: absolute; left: 0; top: 0; width: 50px; height: 36px; background: #1F8A70"></div></div><span style="font-weight: 700">$0.35</span></div>
 </div>
 </div>
 </div>
@@ -126,22 +126,22 @@ a{color:#1F6E5A}
 </div>
 <div style="display: flex; flex-direction: column; gap: 18px; min-height: 0">
 <section style=" display: flex; flex-direction: column; background: #ffffff; border: 2px solid #BDBDBD; border-radius: 16px; overflow: hidden">
-<h2 style="margin: 0; background: #A40800; color: #ffffff; text-align: center; font-size: 32px; line-height: 1; font-weight: 600; padding: 12px 12px 13px">Results: routing budget</h2>
+<h2 style="margin: 0; background: #A40800; color: #ffffff; text-align: center; font-size: 32px; line-height: 1; font-weight: 600; padding: 12px 12px 13px">Results: router budget</h2>
 <div style="flex: 1; padding: 14px 22px 16px; display: flex; flex-direction: column; justify-content: flex-start; gap: 10px">
 <h3 style="margin: 0; font-size: 30px; line-height: 1.2; font-weight: 700">The budget barely moved</h3>
-<p style="margin: 0; color: #46525E; font-size: 23px; line-height: 1.25">Cache's effect on GPT-4 share, points</p>
+<p style="margin: 0; color: #46525E; font-size: 23px; line-height: 1.25">Cache's effect on share sent to GPT-4, points</p>
 <div style="display: flex; flex-direction: column; gap: 6px">
 <div style="display: grid; grid-template-columns: 252px 214px 88px; align-items: center; gap: 10px"><span>Real chat traffic</span><div style="position: relative; height: 30px"><div style="position: absolute; left: 21px; top: 0; width: 129px; height: 30px; background: #E1E9F1"></div><div style="position: absolute; left: 86px; top: 0; width: 2px; height: 30px; background: #7A8794"></div><div style="position: absolute; left: 92px; top: 14px; width: 81px; height: 3px; background: #14202B"></div><div style="position: absolute; left: 124px; top: 6px; width: 18px; height: 18px; border-radius: 50%; background: #14202B"></div></div><span style="font-weight: 700">+2.2</span></div>
 <div style="display: grid; grid-template-columns: 252px 214px 88px; align-items: center; gap: 10px"><span>MMLU</span><div style="position: relative; height: 30px"><div style="position: absolute; left: 21px; top: 0; width: 129px; height: 30px; background: #E1E9F1"></div><div style="position: absolute; left: 86px; top: 0; width: 2px; height: 30px; background: #7A8794"></div><div style="position: absolute; left: 98px; top: 14px; width: 28px; height: 3px; background: #14202B"></div><div style="position: absolute; left: 104px; top: 6px; width: 18px; height: 18px; border-radius: 50%; background: #14202B"></div></div><span style="font-weight: 700">+1.3</span></div>
-<div style="display: grid; grid-template-columns: 252px 214px 88px; align-items: center; gap: 10px"><span>Easy topics ×3</span><div style="position: relative; height: 30px"><div style="position: absolute; left: 21px; top: 0; width: 129px; height: 30px; background: #E1E9F1"></div><div style="position: absolute; left: 86px; top: 0; width: 2px; height: 30px; background: #7A8794"></div><div style="position: absolute; left: 75px; top: 14px; width: 34px; height: 3px; background: #14202B"></div><div style="position: absolute; left: 83px; top: 6px; width: 18px; height: 18px; border-radius: 50%; background: #14202B"></div></div><span style="font-weight: 700">+0.3</span></div>
-<div style="display: grid; grid-template-columns: 252px 214px 88px; align-items: center; gap: 10px"><span>Hard topics ×3</span><div style="position: relative; height: 30px"><div style="position: absolute; left: 21px; top: 0; width: 129px; height: 30px; background: #E1E9F1"></div><div style="position: absolute; left: 86px; top: 0; width: 2px; height: 30px; background: #7A8794"></div><div style="position: absolute; left: 103px; top: 14px; width: 30px; height: 3px; background: #14202B"></div><div style="position: absolute; left: 109px; top: 6px; width: 18px; height: 18px; border-radius: 50%; background: #14202B"></div></div><span style="font-weight: 700">+1.5</span></div>
+<div style="display: grid; grid-template-columns: 252px 214px 88px; align-items: center; gap: 10px"><span>Repeated easy Qs</span><div style="position: relative; height: 30px"><div style="position: absolute; left: 21px; top: 0; width: 129px; height: 30px; background: #E1E9F1"></div><div style="position: absolute; left: 86px; top: 0; width: 2px; height: 30px; background: #7A8794"></div><div style="position: absolute; left: 75px; top: 14px; width: 34px; height: 3px; background: #14202B"></div><div style="position: absolute; left: 83px; top: 6px; width: 18px; height: 18px; border-radius: 50%; background: #14202B"></div></div><span style="font-weight: 700">+0.3</span></div>
+<div style="display: grid; grid-template-columns: 252px 214px 88px; align-items: center; gap: 10px"><span>Repeated hard Qs</span><div style="position: relative; height: 30px"><div style="position: absolute; left: 21px; top: 0; width: 129px; height: 30px; background: #E1E9F1"></div><div style="position: absolute; left: 86px; top: 0; width: 2px; height: 30px; background: #7A8794"></div><div style="position: absolute; left: 103px; top: 14px; width: 30px; height: 3px; background: #14202B"></div><div style="position: absolute; left: 109px; top: 6px; width: 18px; height: 18px; border-radius: 50%; background: #14202B"></div></div><span style="font-weight: 700">+1.5</span></div>
 <div style="display: grid; grid-template-columns: 252px 214px 88px; align-items: center; gap: 10px; font-size: 21px; color: #46525E"><span></span><div style="position: relative; height: 26px"><span style="position: absolute; left: 21px; top: 0; transform: translateX(-50%)">−3</span><span style="position: absolute; left: 86px; top: 0; transform: translateX(-50%)">0</span><span style="position: absolute; left: 150px; top: 0; transform: translateX(-50%)">+3</span><span style="position: absolute; left: 214px; top: 0; transform: translateX(-50%)">+6</span></div><span></span></div>
 </div>
-<h3 style="margin: 6px 0 0; font-size: 30px; line-height: 1.2; font-weight: 700">Re-tuning needs volume</h3>
-<p style="margin: 0; color: #46525E; font-size: 23px; line-height: 1.25">GPT-4 share after re-tuning, by requests; plan 50%</p>
+<h3 style="margin: 6px 0 0; font-size: 30px; line-height: 1.2; font-weight: 700">Router re-tuning needs volume</h3>
+<p style="margin: 0; color: #46525E; font-size: 23px; line-height: 1.25">Share sent to GPT-4 after re-tuning; plan 50%</p>
 <div style="display: flex; flex-direction: column; gap: 6px">
-<div style="display: grid; grid-template-columns: 252px 214px 88px; align-items: center; gap: 10px"><span>ARC, 970</span><div style="position: relative; height: 30px"><div style="position: absolute; left: 24px; top: 0; width: 71px; height: 30px; background: #E1E9F1"></div><div style="position: absolute; left: 59px; top: 0; width: 2px; height: 30px; background: #7A8794"></div><div style="position: absolute; left: 45px; top: 14px; width: 156px; height: 3px; background: #14202B"></div><div style="position: absolute; left: 113px; top: 6px; width: 18px; height: 18px; border-radius: 50%; background: #14202B"></div></div><span style="font-weight: 700">55%</span></div>
-<div style="display: grid; grid-template-columns: 252px 214px 88px; align-items: center; gap: 10px"><span>MMLU, 13,750</span><div style="position: relative; height: 30px"><div style="position: absolute; left: 24px; top: 0; width: 71px; height: 30px; background: #E1E9F1"></div><div style="position: absolute; left: 59px; top: 0; width: 2px; height: 30px; background: #7A8794"></div><div style="position: absolute; left: 43px; top: 14px; width: 40px; height: 3px; background: #14202B"></div><div style="position: absolute; left: 53px; top: 6px; width: 18px; height: 18px; border-radius: 50%; background: #1F8A70"></div></div><span style="font-weight: 700; color: #13614E">50%</span></div>
+<div style="display: grid; grid-template-columns: 252px 214px 88px; align-items: center; gap: 10px"><span>970 requests</span><div style="position: relative; height: 30px"><div style="position: absolute; left: 24px; top: 0; width: 71px; height: 30px; background: #E1E9F1"></div><div style="position: absolute; left: 59px; top: 0; width: 2px; height: 30px; background: #7A8794"></div><div style="position: absolute; left: 45px; top: 14px; width: 156px; height: 3px; background: #14202B"></div><div style="position: absolute; left: 113px; top: 6px; width: 18px; height: 18px; border-radius: 50%; background: #14202B"></div></div><span style="font-weight: 700">55%</span></div>
+<div style="display: grid; grid-template-columns: 252px 214px 88px; align-items: center; gap: 10px"><span>13,750 requests</span><div style="position: relative; height: 30px"><div style="position: absolute; left: 24px; top: 0; width: 71px; height: 30px; background: #E1E9F1"></div><div style="position: absolute; left: 59px; top: 0; width: 2px; height: 30px; background: #7A8794"></div><div style="position: absolute; left: 43px; top: 14px; width: 40px; height: 3px; background: #14202B"></div><div style="position: absolute; left: 53px; top: 6px; width: 18px; height: 18px; border-radius: 50%; background: #1F8A70"></div></div><span style="font-weight: 700; color: #13614E">50%</span></div>
 <div style="display: grid; grid-template-columns: 252px 214px 88px; align-items: center; gap: 10px; font-size: 21px; color: #46525E"><span></span><div style="position: relative; height: 26px"><span style="position: absolute; left: 24px; top: 0; transform: translateX(-50%)">47</span><span style="position: absolute; left: 59px; top: 0; transform: translateX(-50%)">50</span><span style="position: absolute; left: 95px; top: 0; transform: translateX(-50%)">53</span><span style="position: absolute; left: 178px; top: 0; transform: translateX(-50%)">60%</span></div><span></span></div>
 </div>
 </div>
@@ -150,9 +150,9 @@ a{color:#1F6E5A}
 <h2 style="margin: 0; background: #A40800; color: #ffffff; text-align: center; font-size: 32px; line-height: 1; font-weight: 600; padding: 12px 12px 13px">Conclusions</h2>
 <div style="flex: 1; padding: 14px 22px 16px; display: flex; flex-direction: column; justify-content: center; gap: 12px">
 <ul style="margin: 0; padding-left: 30px; display: flex; flex-direction: column; gap: 8px">
-<li>Cache on: <b>half the cost</b></li>
-<li>Count wrong answers on <b>your</b> data</li>
-<li>Use <b>0.95</b>, + check for shared lead-ins</li>
+<li>Turn the cache on: <b>half the cost</b></li>
+<li>Count wrong answers on <b>your</b> questions</li>
+<li>Start at <b>0.95</b>; add the fix for long intros</li>
 <li>Re-tune only with thousands of requests</li>
 </ul>
 </div>
