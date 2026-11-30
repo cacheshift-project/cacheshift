@@ -11,7 +11,9 @@ CacheShift is a gateway (cache → router → models) that measures both problem
 
 > Boston University · EC601 Product Design in ECE · Fall 2026 · Spencer Aldrich and Anthony Capraru
 
-## Status (27 Nov 2026, before the 4 Dec poster session)
+**What changed for the final presentation:** see [CHANGES.md](CHANGES.md) for every Sprint 4 improvement, what it showed and how to run it. Poster print file: [`docs/poster/CacheShift_Poster_40x30.pdf`](docs/poster/CacheShift_Poster_40x30.pdf).
+
+## Status (29 Nov 2026, before the 4 Dec poster session)
 
 The gateway runs end to end: semantic cache → router → recorded answers, a request log, and a one-page report. There's also a live dashboard and a tool that recommends a safe cache setting. The answers to the proposal's questions:
 
@@ -40,7 +42,7 @@ cacheshift/
 │   ├── Team_Roles.md   Who owns what, and the two handoff formats
 │   ├── proposal/       The submitted proposal and its source
 │   ├── sprints/        One folder per sprint: goal, stories, demo, retro
-│   └── poster/         Final poster
+│   └── poster/         Final poster: print PDF (40 × 30 in), editable source, printing steps
 └── tools/              Helper scripts (e.g., building .docx files from markdown)
 ```
 
